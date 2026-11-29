@@ -1,0 +1,27 @@
+{
+  "name": "scholarfi-mcp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Read-only MCP server for ScholarFi Lite achievements on Solana",
+  "scripts": {
+    "build": "tsc && mkdir -p dist/idl && cp src/idl/scholarfi_lite_contracts.json dist/idl/",
+    "start": "node --env-file-if-exists=.env dist/index.js",
+    "dev": "node --env-file-if-exists=.env --import tsx src/index.ts",
+    "test": "node --import tsx --test tests/*.test.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.31.0",
+    "@modelcontextprotocol/sdk": "^1.22.0",
+    "@solana/web3.js": "^1.98.4",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.12.2",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.2"
+  }
+}
